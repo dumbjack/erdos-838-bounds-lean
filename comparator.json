@@ -4,5 +4,10 @@
   "theorem_names": [
     "Erdos838.erdos_838.variants.erdos_bounds"
   ],
-  "enable_nanoda": false
+  "enable_nanoda": false,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
 }
