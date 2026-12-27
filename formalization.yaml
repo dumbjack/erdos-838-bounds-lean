@@ -1,0 +1,73 @@
+version: v0.4
+project:
+  name: Erdős Problem 838 — Erdős–Hammer Bounds on Convex Subsets of Planar Point Sets
+  description: Lean 4 formalization by Gemini Neon of Erdos838.erdos_838.variants.erdos_bounds
+    from google-deepmind/formal-conjectures, proving Erdős's 1978 bounds n^(c₁ log n) < f(n) < n^(c₂ log n)
+    for all n >= 2 on the minimum number f(n) of convex subsets determined by n points in ℝ²
+    with no three collinear.
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.CO
+  - math.MG
+  msc2020:
+  - 52C10
+  - 52A10
+sources:
+- title: Some more problems on elementary geometry
+  authors:
+  - Paul Erdős
+  location: Austral. Math. Soc. Gaz. 5 (1978), 52–54 ([Er78c])
+  type: paper
+  relationship: formalizes
+  note: Proves that there exist constants c₁, c₂ > 0 such that n^(c₁ log n) < f(n) < n^(c₂ log n)
+    for all n >= 2, where f(n) is the minimum number of convex subsets determined by n points in ℝ²
+    in general position.
+- title: google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/838.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/838.lean
+  type: other
+  relationship: adapts
+  note: 'Source of the target statement: Erdos838.erdos_838.variants.erdos_bounds.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/838.lean
+  relationship: adapts
+  note: Adapted Set.Triplewise, EuclideanGeometry.NonTrilinear, EuclideanGeometry.ConvexIndep,
+    Erdos838.numConvexSubsets, Erdos838.f, and Erdos838.erdos_838.variants.erdos_bounds.
+status:
+  scope: Lean 4 formalization by Gemini Neon of Erdos838.erdos_838.variants.erdos_bounds from
+    google-deepmind/formal-conjectures.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development, debugging, and verification
+    tool_setup: Lean 4.36.0 with Mathlib, Lake, standalone lean -o re-compilation,
+      axiom checks, and pp.all statement parity checks.
+  notes: Formalized by Gemini Neon under the direction of 洪浩淼 (Hong Haomiao, @dumbjack),
+    who maintains this repository. No independent human review of the proof is claimed.
+review:
+  status: agent-reviewed
+  notes: Independent Lean 4.36.0 re-compilation (lake env lean -o and lake build Challenge
+    Solution), axiom checks, and pp.all target type parity checks passed. No independent
+    human review is claimed.
+alignment:
+  namespace: Erdos838
+  statements:
+  - name: erdos_838.variants.erdos_bounds
+    status: exact
+    note: Target declaration checked against FormalConjectures/ErdosProblems/838.lean.
